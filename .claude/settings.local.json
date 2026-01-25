@@ -1,9 +1,10 @@
 {
-  "enableAllProjectMcpServers": true,
-  "enabledMcpjsonServers": [],
   "permissions": {
     "allow": [
-      "Bash(ls:*)"
+      "Bash(ls:*)",
+      "mcp__planka__mcp_kanban_project_board_manager"
     ]
-  }
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": []
 }
