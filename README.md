@@ -1,4 +1,4 @@
-# MCW - My Claude Workspace
+# MCW - Managed Claude Workflow
 
 A production-ready Claude Code workspace configuration with MCP server integrations, custom skills, and specialized agents for structured software delivery.
 
