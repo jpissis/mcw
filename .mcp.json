@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "atlassian": {
+      "type": "sse",
+      "url": "https://mcp.atlassian.com/v1/sse"
+    },
+    "gitlab": {
+      "command": "npx",
+      "args": ["-y", "@luiscusihuaman/gitlab-mcp-server"],
+      "env": {
+        "GITLAB_URL": "${GITLAB_URL}",
+        "GITLAB_PERSONAL_ACCESS_TOKEN": "${GITLAB_PERSONAL_ACCESS_TOKEN}"
+      }
+    },
+    "puppeteer": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-puppeteer"]
+    },
+    "planka": {
+      "command": "npx",
+      "args": ["@grec0/mcp-planka@latest"],
+      "env": {
+        "PLANKA_BASE_URL": "${PLANKA_BASE_URL}",
+        "PLANKA_AGENT_EMAIL": "${PLANKA_AGENT_EMAIL}",
+        "PLANKA_AGENT_PASSWORD": "${PLANKA_AGENT_PASSWORD}"
+      }
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "boards": {
+    "name_of_your_board": {
+      "boardId": "YOUR_BOARD_ID",
+      "lists": {
+        "backlog": "LIST_ID",
+        "discovery": "LIST_ID",
+        "ready_to_dev": "LIST_ID",
+        "doing": "LIST_ID",
+        "test": "LIST_ID",
+        "done": "LIST_ID"
+      }
+    }
+  }
+}
