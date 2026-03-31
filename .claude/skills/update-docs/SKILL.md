@@ -1,5 +1,6 @@
 ---
 name: update-docs
+description: Sync documentation from source-of-truth files (package.json, .env.example).
 ---
 # Update Documentation
 
