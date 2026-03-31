@@ -1,5 +1,6 @@
 ---
 name: planka
+description: Manage tasks on Planka board — create cards, move through workflow, track progress.
 ---
 # Planka Board Management Skill
 

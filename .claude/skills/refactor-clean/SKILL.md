@@ -1,5 +1,6 @@
 ---
 name: refactor-clean
+description: Safely identify and remove dead code with test verification.
 ---
 # Refactor Clean
 

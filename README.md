@@ -95,7 +95,7 @@ cp -r /tmp/mcw/.claude ./
 cp /tmp/mcw/.env.dist ./.env
 cp /tmp/mcw/.mcp.json ./
 cp /tmp/mcw/.gitignore ./.gitignore  # Or merge with existing
-cp -r /tmp/mcw/commands ./  # Optional: workflow documentation
+cp -r /tmp/mcw/.claude/skills ./.claude/skills  # Optional: workflow skills
 
 # Optional: Configure Planka
 cp /tmp/mcw/.planka.json.dist ./.planka.json
@@ -289,9 +289,9 @@ Comprehensive guides for each component:
 
 ### Workflow Documentation
 
-- **[E2E Testing Workflow](./commands/e2e.md)** - Playwright test generation and execution
-- **[Refactoring Workflow](./commands/refactor-clean.md)** - Safe dead code removal with test verification
-- **[Documentation Sync](./commands/update-docs.md)** - Automated documentation generation from package.json and .env
+- **[E2E Testing Workflow](./.claude/skills/e2e/SKILL.md)** - Playwright test generation and execution
+- **[Refactoring Workflow](./.claude/skills/refactor-clean/SKILL.md)** - Safe dead code removal with test verification
+- **[Documentation Sync](./.claude/skills/update-docs/SKILL.md)** - Automated documentation generation from package.json and .env
 
 **💡 Quick Tip**: Start with the [Puppeteer guide](./PUPPETEER.md) for an easy verification that your MCP setup is working correctly.
 
@@ -361,11 +361,11 @@ Manage Planka board tasks directly from Claude Code.
 
 ## Available Workflows
 
-Documented processes in the `commands/` directory that guide common development tasks.
+Documented processes in the `.claude/skills/` directory that guide common development tasks.
 
 ### E2E Testing Workflow
 
-**File**: [`commands/e2e.md`](./commands/e2e.md)
+**File**: [`.claude/skills/e2e/SKILL.md`](./.claude/skills/e2e/SKILL.md)
 
 Generate and run Playwright end-to-end tests for critical user journeys.
 
@@ -382,7 +382,7 @@ Generate and run Playwright end-to-end tests for critical user journeys.
 
 ### Safe Code Cleanup
 
-**File**: [`commands/refactor-clean.md`](./commands/refactor-clean.md)
+**File**: [`.claude/skills/refactor-clean/SKILL.md`](./.claude/skills/refactor-clean/SKILL.md)
 
 Identify and remove dead code with automated test verification.
 
@@ -398,7 +398,7 @@ Identify and remove dead code with automated test verification.
 
 ### Documentation Sync
 
-**File**: [`commands/update-docs.md`](./commands/update-docs.md)
+**File**: [`.claude/skills/update-docs/SKILL.md`](./.claude/skills/update-docs/SKILL.md)
 
 Generate documentation from source-of-truth files (package.json, .env.example).
 
@@ -850,9 +850,14 @@ This skill performs [high-level description].
 
 ### Add Your Own Workflows
 
-Create new workflow documentation in `commands/`:
+Create a new skill directory in `.claude/skills/<skill-name>/SKILL.md`:
+
+```bash
+mkdir -p .claude/skills/my-workflow
+```
 
 ```markdown
+# .claude/skills/my-workflow/SKILL.md
 ---
 name: my-workflow
 description: Documentation for [workflow]
@@ -915,15 +920,13 @@ mcw/
 │   │   ├── php/               # PHP/Symfony development
 │   │   ├── product/           # Product requirements, PRDs
 │   │   └── typescript/        # TypeScript/React/NestJS
-│   ├── skills/                # Custom slash commands
-│   │   ├── mcw.md             # /mcw structured delivery workflow
-│   │   └── planka.md          # /planka task management
+│   ├── skills/                # Custom slash commands (skill-name/SKILL.md)
+│   │   ├── mcw/SKILL.md       # /mcw structured delivery workflow
+│   │   ├── planka/SKILL.md    # /planka task management
+│   │   ├── e2e/SKILL.md       # /e2e E2E testing workflow
+│   │   ├── refactor-clean/SKILL.md  # /refactor-clean code cleanup
+│   │   └── update-docs/SKILL.md     # /update-docs documentation sync
 │   └── settings.local.json    # MCP server configuration
-│
-├── commands/                   # Workflow documentation
-│   ├── e2e.md                 # E2E testing workflow
-│   ├── refactor-clean.md      # Code cleanup workflow
-│   └── update-docs.md         # Documentation sync workflow
 │
 ├── .mcp.json                   # MCP server definitions
 ├── .env.dist                   # Environment variables template
@@ -967,7 +970,7 @@ mcw/
    - Example: `@analyser-security` for security review, not generic Claude
 
 3. **Run E2E tests before merging**
-   - Reference `commands/e2e.md` for test generation
+   - Reference `.claude/skills/e2e/SKILL.md` for test generation
    - Critical flows must have E2E coverage
    - Review test artifacts (screenshots, traces) on failures
 
@@ -1085,7 +1088,7 @@ This is a generic, reusable configuration designed to help developers build soft
 - **Report issues**: Found a bug or unclear documentation? Open an issue
 - **Share agents**: Created a useful agent? Submit a PR to add it to the collection
 - **Improve documentation**: Found a typo or want to clarify something? Submit a PR
-- **Share workflows**: Discovered an effective workflow? Document it in `commands/`
+- **Share workflows**: Discovered an effective workflow? Document it in `.claude/skills/`
 
 **Guidelines**:
 - Keep all content generic and project-agnostic
